@@ -1,0 +1,9 @@
+import type { QuizQuestion } from '../../components/Quiz/QuizSection';
+
+export const level5Questions: QuizQuestion[] = [
+  { id: 'l5q1', type: 'choice', difficulty: 4, question: '在实现拖拽的物理引擎时，如何处理物体与边界的弹性碰撞？', options: ['将坐标钳制在边界内，不改变速度', '将坐标钳制在边界内，反转对应方向的速度，并乘以摩擦系数', '直接将速度归零', '让元素穿过边界并在另一侧出现'], answer: 'B', explanation: '真实的弹性碰撞会在接触边界时反转该轴向的速度向量 (vx *= -1)，并在现实世界中由于能量损耗，反弹后的速度会减小，所以需要乘以一个小于 1 的回弹系数 (如 vx *= -0.8)。' },
+  { id: 'l5q2', type: 'choice', difficulty: 4, question: '在 Three.js 等 3D 环境中，如何将鼠标屏幕坐标转换为 3D 世界坐标进行拖拽交互？', options: ['直接将 clientX/Y 赋给物体的 x/y', '使用矩阵乘法将 clientX/Y 转换', '使用 Raycaster (光线投射)，从摄像机向鼠标点击位置发射射线，检测相交', 'WebGL 原生提供了 screenToWorld() 函数'], answer: 'C', explanation: '3D 交互的标准做法是 Raycasting。先将屏幕坐标归一化到 [-1, 1]，然后生成一条从摄像机出发穿过该坐标的射线，计算射线与 3D 对象的交点。' },
+  { id: 'l5q3', type: 'choice', difficulty: 5, question: '在多人协同白板(如 Figma)中，解决多用户同时拖拽不同元素或同一元素冲突的首选技术方案通常是？', options: ['WebSocket 广播所有鼠标事件，本地接收并覆盖', '使用锁机制(Locking)，一个人拖拽时锁住整个画布', '基于 CRDT 或 OT 算法的共享数据结构同步', '轮询后端数据库'], answer: 'C', explanation: 'CRDT (Conflict-free Replicated Data Type) 是目前处理去中心化强一致性协同的首选。OT 主要用于文本编辑器，而 CRDT 非常适合 JSON/Map/Array 类的数据同步，如 Yjs 库，无需锁机制即可实现顺畅的多人实时协同。' },
+  { id: 'l5q4', type: 'choice', difficulty: 5, question: '在无限画布(如 Miro)中，以鼠标当前位置为中心进行滚轮缩放时，为了保持鼠标指针下的内容不偏移，需要如何计算 Camera 的 offset (x/y)？', options: ['不需要修改 offset，只改 scale', '鼠标的 clientX/Y 直接减去原 offset', '计算缩放前后鼠标对应的"世界坐标"，调整 offset 使得该世界坐标重合', 'offset x/y 乘以缩放比例'], answer: 'C', explanation: '核心逻辑是：缩放前，鼠标屏幕坐标 P 对应画布世界坐标 W；改变 scale 后，必须重新计算 offset，使得 P 转换后的世界坐标依然是 W。公式为: camera.x = clientX - W.x * newScale。' },
+  { id: 'l5q5', type: 'design', difficulty: 5, question: '简述在实现"拖拽产生惯性滑动"效果时，计算初速度(Velocity)的最佳实践。', answer: '追踪最后几帧的位置和时间戳', explanation: '由于浏览器事件触发频率不稳定，只计算最后一次 pointermove 和 pointerup 的差值会导致速度跳变极大。最佳实践是在拖拽期间维护一个长度为 3~5 的历史记录队列，存储 {x, y, timestamp}。在 pointerup 时，提取最后几十毫秒内移动的平均速度作为惯性滑动的初始速度，这样手感才真实平滑。' },
+];

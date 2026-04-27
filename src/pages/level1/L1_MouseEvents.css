@@ -1,0 +1,9 @@
+.event-box {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.event-box[data-active="true"] {
+  transform: scale(0.95);
+  background: var(--accent-orange);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+}

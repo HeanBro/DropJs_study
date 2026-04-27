@@ -1,0 +1,90 @@
+.code-preview {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin: var(--space-4) 0;
+  background: #0d1117;
+}
+
+.code-preview__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: #161b22;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.code-preview__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.code-preview__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.code-preview__dot--red { background: #ff5f57; }
+.code-preview__dot--yellow { background: #ffbd2e; }
+.code-preview__dot--green { background: #28c840; }
+
+.code-preview__title {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+
+.code-preview__body {
+  padding: 0;
+}
+
+.code-preview__body pre {
+  margin: 0;
+  padding: var(--space-4);
+  background: #0d1117;
+  border: none;
+  border-radius: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.code-preview__body code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: #c9d1d9;
+}
+
+/* Prism theme overrides for dark mode */
+.code-preview .token.comment,
+.code-preview .token.prolog,
+.code-preview .token.doctype,
+.code-preview .token.cdata { color: #8b949e; }
+
+.code-preview .token.punctuation { color: #c9d1d9; }
+.code-preview .token.property,
+.code-preview .token.tag,
+.code-preview .token.boolean,
+.code-preview .token.number,
+.code-preview .token.constant,
+.code-preview .token.symbol { color: #79c0ff; }
+
+.code-preview .token.selector,
+.code-preview .token.attr-name,
+.code-preview .token.string,
+.code-preview .token.char,
+.code-preview .token.builtin { color: #a5d6ff; }
+
+.code-preview .token.operator,
+.code-preview .token.entity,
+.code-preview .token.url,
+.code-preview .token.variable { color: #f0883e; }
+
+.code-preview .token.atrule,
+.code-preview .token.attr-value,
+.code-preview .token.function { color: #d2a8ff; }
+
+.code-preview .token.keyword { color: #ff7b72; }
+.code-preview .token.regex { color: #7ee787; }

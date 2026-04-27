@@ -1,0 +1,52 @@
+.sort-canvas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 350px;
+  background: var(--bg-card);
+}
+
+.sort-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 260px;
+  position: relative;
+}
+
+.sort-item {
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: grab;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--text-primary);
+  user-select: none;
+  touch-action: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  will-change: transform;
+}
+
+.sort-handle {
+  color: var(--text-tertiary);
+  font-size: 16px;
+  cursor: grab;
+}
+
+.sort-item.dragging {
+  cursor: grabbing;
+  background: var(--bg-card);
+  border-color: var(--accent-purple);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  opacity: 0.9;
+}
+
+.sort-item.hovered {
+  border: 2px dashed var(--accent-blue);
+  background: rgba(59, 130, 246, 0.05);
+}

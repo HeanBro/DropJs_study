@@ -1,0 +1,92 @@
+.a11y-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 350px;
+  background: var(--bg-card);
+  padding: var(--space-4);
+  gap: var(--space-4);
+}
+
+.a11y-hint {
+  background: rgba(255, 255, 255, 0.05);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  text-align: center;
+  border: 1px solid var(--border-subtle);
+}
+
+.a11y-hint kbd {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-primary);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.5);
+}
+
+.a11y-list {
+  width: 250px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.a11y-item {
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.a11y-item:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.a11y-item.grabbed {
+  background: var(--accent-blue);
+  color: #fff;
+  transform: scale(1.05);
+  z-index: 10;
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4);
+}
+
+.a11y-grab-badge {
+  font-size: 11px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2px 6px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

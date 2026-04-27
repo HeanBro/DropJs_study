@@ -1,0 +1,48 @@
+.touch-canvas {
+  position: relative;
+  height: 350px;
+  background: var(--bg-card);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.touch-box {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px !important;
+  font-weight: 700;
+  transition: background 0.3s, transform 0.1s;
+}
+
+.touch-box.idle {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+
+.touch-box.pending {
+  background: var(--accent-orange);
+  color: #fff;
+  transform: scale(0.95);
+}
+
+.touch-box.dragging {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+}
+
+.slop-hint {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  pointer-events: none;
+}

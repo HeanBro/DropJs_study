@@ -1,0 +1,44 @@
+.pointer-canvas {
+  display: flex;
+  height: 350px;
+  background: var(--bg-card);
+  gap: 2px;
+  padding: 0 !important;
+}
+
+.pointer-arena {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.pointer-arena:first-child {
+  border-right: 1px dashed var(--border-subtle);
+}
+
+.pointer-arena-title {
+  position: absolute;
+  top: var(--space-4);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+.pointer-box {
+  width: 140px;
+  height: 140px;
+  font-size: 13px !important;
+}
+
+.pointer-box--bad {
+  background: linear-gradient(135deg, var(--accent-red), #991b1b);
+}
+
+.pointer-box--good {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+}

@@ -1,0 +1,80 @@
+.coords-canvas {
+  position: relative;
+  overflow: hidden;
+  cursor: none; /* Hide default cursor to show crosshair */
+  height: 350px;
+  background: var(--bg-card);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.crosshair {
+  position: absolute;
+  background: rgba(59, 130, 246, 0.5);
+  pointer-events: none; /* Crucial so it doesn't block events */
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+
+.coords-canvas:hover .crosshair {
+  opacity: 1;
+}
+
+.crosshair-x {
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.crosshair-y {
+  top: 0;
+  width: 1px;
+  height: 100%;
+}
+
+.pointer-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--accent-blue);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 11;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.coord-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.coord-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+.coord-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.coord-desc {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  line-height: 1.4;
+}

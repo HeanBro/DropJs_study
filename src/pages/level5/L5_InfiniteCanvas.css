@@ -1,0 +1,73 @@
+.inf-canvas {
+  position: relative;
+  height: 400px;
+  background: #0f172a;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.inf-viewport {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.inf-viewport.dragging {
+  cursor: grabbing;
+}
+
+.inf-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.inf-grid {
+  position: absolute;
+  top: -10000px;
+  left: -10000px;
+  width: 20000px;
+  height: 20000px;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 2px, transparent 2px);
+  background-size: 100px 100px;
+  background-position: center center;
+  pointer-events: none;
+}
+
+.inf-object {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  cursor: default; /* Usually grab, but for this demo viewport handles pan */
+}
+
+.inf-hud {
+  position: absolute;
+  bottom: var(--space-4);
+  right: var(--space-4);
+  background: rgba(0, 0, 0, 0.7);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  display: flex;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,0.1);
+}

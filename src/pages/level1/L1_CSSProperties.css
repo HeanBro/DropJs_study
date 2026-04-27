@@ -1,0 +1,57 @@
+.css-canvas {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  background: var(--bg-card);
+  gap: var(--space-4);
+  height: 350px;
+}
+
+.css-controls {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+}
+
+.css-sandbox {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto; /* Allow scrolling to test touch-action */
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.css-drag-box {
+  width: 100%;
+  max-width: 300px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  cursor: grab;
+}
+
+.css-drag-box:active {
+  cursor: grabbing;
+  border-color: var(--accent-purple);
+}
+
+.css-box-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--accent-purple);
+  margin-bottom: var(--space-2);
+}
+
+.css-drag-box p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}

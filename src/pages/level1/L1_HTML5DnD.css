@@ -1,0 +1,41 @@
+.html5-canvas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 350px;
+  background: var(--bg-card);
+}
+
+.dnd-board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 250px;
+}
+
+.dnd-card {
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: grab;
+  transition: all 0.2s;
+}
+
+.dnd-card:active {
+  cursor: grabbing;
+}
+
+.drag-handle {
+  color: var(--text-tertiary);
+  cursor: grab;
+}
+
+.drag-text {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--text-primary);
+}

@@ -1,0 +1,47 @@
+.anim-canvas {
+  display: flex;
+  height: 350px;
+  background: var(--bg-card);
+  gap: 2px;
+  padding: 0 !important;
+}
+
+.anim-arena {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.anim-arena:first-child {
+  border-right: 1px dashed var(--border-subtle);
+}
+
+.anim-arena-title {
+  position: absolute;
+  top: var(--space-4);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+.anim-box {
+  width: 140px;
+  height: 140px;
+  font-size: 13px !important;
+}
+
+.anim-box--bad {
+  background: linear-gradient(135deg, var(--accent-red), #991b1b);
+  /* The terrible mistake: permanently setting transition */
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.anim-box--good {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  /* Transition is handled dynamically in React inline style */
+}

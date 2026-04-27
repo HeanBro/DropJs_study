@@ -1,0 +1,31 @@
+.perf-canvas {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 350px;
+  background: var(--bg-card);
+}
+
+.perf-toolbar {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+
+.perf-webgl {
+  width: 500px;
+  height: 300px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  touch-action: none;
+  cursor: crosshair;
+}

@@ -1,0 +1,71 @@
+.constraint-canvas {
+  position: relative;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  background: var(--bg-card);
+}
+
+.constraint-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.05);
+  z-index: 5;
+}
+
+.constraint-arena {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  margin: var(--space-4);
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.rail {
+  position: absolute;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px dashed var(--accent-orange);
+  pointer-events: none;
+}
+
+.rail--x {
+  top: 50px;
+  left: 0;
+  width: 100%;
+  height: 80px;
+}
+
+.rail--y {
+  left: 50px;
+  top: 0;
+  height: 100%;
+  width: 80px;
+}
+
+.mode-grid .grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.mode-clamp {
+  border: 4px solid var(--accent-purple) !important;
+  box-shadow: inset 0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+.constrain-box {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+  border-radius: var(--radius-md);
+}

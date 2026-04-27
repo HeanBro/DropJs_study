@@ -1,0 +1,121 @@
+/* Masterclass L2 Styles */
+.overlap-target {
+  position: absolute;
+  border: 2px dashed var(--border-default);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.overlap-target[data-snapped="true"] {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: var(--accent-green);
+  border-style: solid;
+  color: var(--accent-green);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.overlap-box {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+}
+
+/* Radial Canvas */
+.radial-canvas {
+  background: var(--bg-card) !important;
+}
+
+.radial-math-svg {
+  z-index: 2;
+}
+
+.radial-target {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed var(--accent-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-purple);
+  transition: all 0.2s ease;
+  z-index: 1;
+}
+
+.radial-target[data-colliding="true"] {
+  background: rgba(139, 92, 246, 0.2);
+  border-style: solid;
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+}
+
+.radial-drag {
+  position: absolute;
+  top: 0; left: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--accent-cyan), var(--accent-blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: grab;
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3), inset -5px -5px 15px rgba(0,0,0,0.2);
+  transition: transform 0s, box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 10;
+  will-change: transform;
+}
+
+.radial-drag[data-dragging="true"] {
+  cursor: grabbing;
+  box-shadow: 0 15px 30px rgba(59, 130, 246, 0.5), inset -5px -5px 15px rgba(0,0,0,0.2);
+}
+
+/* Spatial Hash Grid */
+.spatial-canvas {
+  background: #0f172a !important;
+}
+
+.spatial-grid-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 100px 100px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.spatial-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  z-index: 1;
+}
+
+.spatial-particle[data-active="true"] {
+  background: var(--accent-red);
+  box-shadow: 0 0 10px var(--accent-red);
+  transform: scale(1.5);
+}
+
+.spatial-box {
+  width: 80px; height: 80px;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.5);
+  backdrop-filter: blur(4px);
+  color: white;
+  z-index: 10;
+}

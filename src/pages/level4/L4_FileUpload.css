@@ -1,0 +1,83 @@
+.file-canvas {
+  padding: var(--space-4);
+  background: var(--bg-card);
+  height: 350px;
+}
+
+.file-dropzone {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s;
+  overflow-y: auto;
+}
+
+.file-dropzone.active {
+  border-color: var(--accent-blue);
+  background: rgba(59, 130, 246, 0.05);
+  box-shadow: inset 0 0 40px rgba(59, 130, 246, 0.1);
+}
+
+.dropzone-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+
+.dropzone-icon {
+  font-size: 48px;
+  margin-bottom: var(--space-3);
+  filter: grayscale(1) opacity(0.5);
+}
+
+.dropzone-text {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.file-tree {
+  padding: var(--space-4);
+  width: 100%;
+}
+
+.file-node {
+  margin-top: 4px;
+}
+
+.file-node-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.file-node-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.file-icon {
+  font-size: 16px;
+}
+
+.file-name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.file-size {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-left: auto;
+}
